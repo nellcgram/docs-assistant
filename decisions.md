@@ -2,8 +2,6 @@
 
 This file records every judgment call in the project, newest first. Each entry says what I decided, why, and what happened next.
 
-Short on time? Start with these three: [The CI test used an override, because four simpler breaks passed](#2026-09-21-the-ci-test-used-an-override-because-four-simpler-breaks-passed), [Run 1 vs Run 5 is the second number, not Run 6](#2026-09-17-run-1-vs-run-5-is-the-second-number-not-run-6), and [Unverifiable doesn't count against a commit](#2026-09-15-unverifiable-doesnt-count-against-a-commit).
-
 ## 2026-09-25: Remove the CI workflow and unused screenshot
 **Decision:** I deleted `.github/workflows/eval.yml`, deleted the `ANTHROPIC_API_KEY` repository secret, and deleted `evals/screenshots/eval error messages.png`.
 
