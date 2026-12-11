@@ -20,7 +20,7 @@ This is the technical record of two Claude Code skills and the evaluation built 
 
 Before writing the skill I wrote the answer key explaining which of the 20 commits need a note and what each note should say ([`evals/gold/release-notes.md`](evals/gold/release-notes.md)). I then ran the first version of the skill ([`.claude/skills/release-notes/SKILL.md`](.claude/skills/release-notes/SKILL.md)) against the 20 commit descriptions ([`evals/cases/release-notes-20.md`](evals/cases/release-notes-20.md)) and graded each case by hand against a 6-criterion rubric ([`evals/rubric.md`](evals/rubric.md), Version 1). Result, in [`evals/runs/run-01.md`](evals/runs/run-01.md): **0 of 20 cases passed every criterion.**
 
-The skill had no rule against checking other repos, so it stopped to ask about them. It had no tense requirement, so notes switched between past and present. It had no rule against naming internal files like `SKILL.md`. The rubric required past tense and no internal file names, and the skill never said either. The skill also told the model to write a SKIP line where the rubric wanted no note at all. I had to run it first to be able to anticipate further problems.
+The skill had no rule against checking other repos, so it stopped to ask about them. It had no tense requirement, so notes switched between past and present tense. It had no rule against naming internal files like `SKILL.md`. The rubric required past tense and no internal file names, and the skill never said either. The skill also told the model to write a SKIP line where the rubric wanted no note at all. I had to run it first to be able to anticipate further problems.
 
 ## Diagnosis and second number (Phase 3): 0 of 20 to 19 of 20
 
@@ -41,7 +41,7 @@ That was lower than Run 5's 19, and the gap came from the call format. Each comm
 
 The script [`scripts/check-mechanical.py`](scripts/check-mechanical.py) graded 4 of the 8 rubric criteria that needed only the response text: past tense, one note per commit, no internal file names, and no asking. I graded the other four against what each commit actually meant, in [`evals/runs/judgment-grades.csv`](evals/runs/judgment-grades.csv). Splitting them made 100-file runs practical, and hand grading kept the combined score trustworthy.
 
-Reconciling the mechanical and human grades case by case caught four runs whose summaries were wrong (Runs 5, 6, 8, and 9). I corrected them in place and kept the original numbers visible beside the fix ([`decisions.md`](decisions.md)). Run 6 went from "0 of 20" to 4 of 20, because grading a whole run as one verdict had hidden failures. That is why every run is graded one row per case.
+Reconciling the mechanical and human grades case by case caught four runs whose summaries were wrong (Runs 5, 6, 8, and 9). I corrected them in place and kept the original numbers visible beside the fix ([`decisions.md`](decisions.md)). Run 6 went from "0 of 20" to 4 of 20, because grading a whole run as one verdict had hidden failures. That's why every run is graded one row per case.
 
 ## Consistency (Phase 6): 9 of 20 clean across 5 repeats
 
@@ -71,9 +71,9 @@ Only the 10 release-notes prompts were re-run, since the other skill didn't chan
 **One source of truth.** Both skills originally restated some of the same rules, so I moved the three shared ones into `shared/house-style.md` and left each skill with a single reference. `run-eval.py` had to be changed to send the shared files to the model, so the Run 11 numbers predate this move ([`decisions.md`](decisions.md)).
 
 ## Next steps
-The project plan’s next step was a content engineering experiment to test whether the same instructions perform  differently depending on how they're arranged, isolating token budget, ordering, and drift as variables, separate from content quality. It was not clear to me that further testing would be worth it given my limited budget, AI models, and time.
+The project plan’s next step was a content engineering experiment to test whether the same instructions perform  differently depending on how they're arranged, isolating token budget, ordering, and drift as variables, separate from content quality. It wasn't clear to me that further testing would be worth it given my limited budget, AI models, and time.
 
-The final phase would be CI integration, to make GitHub automatically re-run the eval whenever skill files change, and fail the check if quality drops.I tested the CI integration but didn’t keep it in the project because the API cost money. Details about those the CI integration are below.
+The final phase would be CI integration, to make GitHub automatically re-run the eval whenever skill files change, and fail the check if quality drops. I tested the CI integration but didn’t keep it in the project because the API cost money. I've included details about those the CI integration below.
 
 ### GitHub Action
 
